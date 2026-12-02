@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+*.xcarchive
+ios/Config/Secrets.xcconfig
+
+# Web
+node_modules/
+web/dist/
+web/.env.local
+*.log
+
+# Supabase
+supabase/.branches/
+supabase/.temp/
+supabase/.env
