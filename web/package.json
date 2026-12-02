@@ -1,0 +1,19 @@
+{
+  "name": "ghost-ink-companion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Type on your computer, write on your iPad in your own handwriting.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
+  }
+}
