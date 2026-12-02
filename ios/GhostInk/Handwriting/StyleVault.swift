@@ -22,16 +22,24 @@ enum StyleVault {
     private static let account = "v1"
 
     static func seal(_ style: HandwritingStyle) throws -> Data {
+        try seal(style, using: key())
+    }
+
+    static func open(_ data: Data) throws -> HandwritingStyle {
+        try open(data, using: key())
+    }
+
+    static func seal(_ style: HandwritingStyle, using key: SymmetricKey) throws -> Data {
         let json = try JSONEncoder().encode(style)
         let compressed = try (json as NSData).compressed(using: .lzfse) as Data
-        let box = try AES.GCM.seal(compressed, using: try key())
+        let box = try AES.GCM.seal(compressed, using: key)
         guard let combined = box.combined else { throw VaultError.corrupt }
         return combined
     }
 
-    static func open(_ data: Data) throws -> HandwritingStyle {
+    static func open(_ data: Data, using key: SymmetricKey) throws -> HandwritingStyle {
         let box = try AES.GCM.SealedBox(combined: data)
-        let compressed = try AES.GCM.open(box, using: try key())
+        let compressed = try AES.GCM.open(box, using: key)
         let json = try (compressed as NSData).decompressed(using: .lzfse) as Data
         return try JSONDecoder().decode(HandwritingStyle.self, from: json)
     }
