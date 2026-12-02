@@ -284,10 +284,9 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphonesimulator*]" = "";
 				CURRENT_PROJECT_VERSION = "$(GHOSTINK_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = "$(GHOSTINK_TEAM_ID)";
+				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
@@ -307,6 +306,7 @@
 				MARKETING_VERSION = "$(GHOSTINK_MARKETING_VERSION)";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(GHOSTINK_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphonesimulator*]" = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -326,10 +326,9 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphonesimulator*]" = "";
 				CURRENT_PROJECT_VERSION = "$(GHOSTINK_BUILD_NUMBER)";
 				DEVELOPMENT_TEAM = "$(GHOSTINK_TEAM_ID)";
+				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
@@ -349,6 +348,7 @@
 				MARKETING_VERSION = "$(GHOSTINK_MARKETING_VERSION)";
 				PRODUCT_BUNDLE_IDENTIFIER = "$(GHOSTINK_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphonesimulator*]" = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -366,9 +366,9 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "$(GHOSTINK_TEAM_ID)";
+				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(GHOSTINK_BUNDLE_ID).tests";
@@ -388,9 +388,9 @@
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				"CODE_SIGN_STYLE[sdk=iphonesimulator*]" = Manual;
-				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "$(GHOSTINK_TEAM_ID)";
+				"DEVELOPMENT_TEAM[sdk=iphonesimulator*]" = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(GHOSTINK_BUNDLE_ID).tests";
