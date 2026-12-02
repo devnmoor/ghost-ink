@@ -1,0 +1,32 @@
+// Ghost Ink build configuration.
+//
+// Everything here is safe to commit. Put machine-specific or private values
+// (your Apple team ID, your Supabase project) in Config/Secrets.xcconfig,
+// which is git-ignored. Copy Secrets.example.xcconfig to get started.
+//
+// Note: xcconfig treats "//" as a comment, so URLs are stored as bare hosts
+// and the app adds "https://" itself.
+
+GHOSTINK_BUNDLE_ID = com.devnmoor.ghostink
+GHOSTINK_MARKETING_VERSION = 1.0.0
+GHOSTINK_BUILD_NUMBER = 1
+GHOSTINK_TEAM_ID =
+
+// Capabilities for device builds. Paid Apple Developer teams use the full set (Sign in with Apple,
+// iCloud sync, push for CloudKit). Free personal teams can't, so set this in Secrets.xcconfig to
+// Config/GhostInk-Personal.entitlements to run on your own iPad (email sign-in, no iCloud sync).
+GHOSTINK_ENTITLEMENTS = Config/GhostInk.entitlements
+
+// Supabase project (Settings → API in the Supabase dashboard).
+// Example: abcdefghijklmnopqrst.supabase.co
+GHOSTINK_SUPABASE_HOST =
+GHOSTINK_SUPABASE_ANON_KEY =
+
+// Where the "type from your computer" web companion is hosted.
+GHOSTINK_COMPANION_HOST = devnmoor.github.io/ghost-ink
+
+// Public pages linked from Settings and the App Store listing.
+GHOSTINK_PRIVACY_URL_HOST = devnmoor.github.io/ghost-ink/privacy.html
+GHOSTINK_SUPPORT_EMAIL = support@ghostink.app
+
+#include? "Secrets.xcconfig"
