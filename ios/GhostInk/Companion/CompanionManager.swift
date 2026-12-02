@@ -282,7 +282,7 @@ final class CompanionManager: ObservableObject {
 
     // MARK: Tokens
 
-    static func makeToken() -> String {
+    nonisolated static func makeToken() -> String {
         var bytes = [UInt8](repeating: 0, count: 32)
         _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
         return Data(bytes).base64EncodedString()
@@ -291,7 +291,7 @@ final class CompanionManager: ObservableObject {
             .replacingOccurrences(of: "=", with: "")
     }
 
-    static func hash(_ token: String) -> String {
+    nonisolated static func hash(_ token: String) -> String {
         SHA256.hash(data: Data(token.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 }
