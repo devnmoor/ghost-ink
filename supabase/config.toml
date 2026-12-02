@@ -1,0 +1,48 @@
+# Supabase CLI configuration for local development (`supabase start`).
+# Production settings are configured in the Supabase dashboard; see docs/DEPLOYMENT.md.
+project_id = "ghost-ink"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[realtime]
+enabled = true
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "https://devnmoor.github.io/ghost-ink/"
+additional_redirect_urls = ["ghostink://auth-callback"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+
+[auth.external.apple]
+enabled = true
+client_id = "com.devnmoor.ghostink"
+secret = ""
+
+[functions.companion]
+# Browsers on the user's computer have no account; the link token is checked inside the function.
+verify_jwt = false
+
+[functions.ai]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
