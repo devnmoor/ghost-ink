@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Type on your computer and Ghost Ink writes it into your iPad notes in your own handwriting." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Ghost Ink · Type from your computer</title>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand"><img src="./favicon.svg" alt="" width="22" height="22" /> Ghost Ink</div>
+      <div class="ipad"><span id="ipad-dot" class="dot" data-online="false"></span><span id="ipad-label">Connecting…</span></div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main id="editor" class="editor" hidden>
+      <section class="compose">
+        <p class="eyebrow">Typing into</p>
+        <h1 id="note-title">…</h1>
+        <textarea
+          id="input"
+          spellcheck="true"
+          autocomplete="off"
+          placeholder="Start typing. Each finished sentence is written on your iPad in your handwriting. Keep going; nothing waits.&#10;&#10;# Heading   - bullet   blank line = new paragraph"
+        ></textarea>
+        <div class="controls">
+          <label class="toggle"><input id="tidy" type="checkbox" /> Tidy each paragraph with AI before writing</label>
+          <span class="spacer"></span>
+          <span class="hint"><kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+          <button id="send-now" type="button">Send now</button>
+        </div>
+        <p id="expires" class="muted small"></p>
+      </section>
+      <aside class="queue">
+        <div class="queue-head"><h2>On its way</h2><span id="counts" class="muted small"></span></div>
+        <ol id="queue" aria-live="polite"></ol>
+      </aside>
+    </main>
+
+    <main id="landing" class="message" hidden>
+      <h1>Type here, write on your iPad</h1>
+      <p>Ghost Ink writes what you type on your computer into your iPad notes, in your own handwriting.</p>
+      <ol>
+        <li>Open a notebook in Ghost Ink on your iPad.</li>
+        <li>Tap <strong>Type from computer</strong> (the laptop icon).</li>
+        <li>Open the link it gives you on this computer (AirDrop, copy, or scan the QR code).</li>
+      </ol>
+      <p class="muted small"><a href="./privacy.html">Privacy</a></p>
+    </main>
+
+    <main id="expired" class="message" hidden>
+      <h1>This link has expired</h1>
+      <p>For your privacy, links stop working after a few hours or when you turn them off on your iPad. Create a new one from <strong>Type from computer</strong> in your notebook.</p>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

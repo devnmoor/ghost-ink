@@ -1,0 +1,89 @@
+:root {
+  --ink: #1c2048;
+  --muted: #6b7090;
+  --paper: #fdfbf6;
+  --card: #ffffff;
+  --line: #e6e3da;
+  --accent: #3d4caa;
+  --ghost: #7a88c8;
+  --ok: #2f8a5b;
+  --warn: #b5602b;
+  color-scheme: light dark;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e9eaf6;
+    --muted: #9ca1c0;
+    --paper: #15161c;
+    --card: #1e2029;
+    --line: #2d303c;
+    --accent: #8b9afc;
+    --ghost: #a5b0e8;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); min-height: 100vh; }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px; border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; gap: 8px; align-items: center; font-weight: 700; letter-spacing: 0.01em; }
+.ipad { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #c9c4b5; }
+.dot[data-online="true"] { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+
+.banner { margin: 12px 24px 0; padding: 10px 14px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 12%, var(--card)); font-size: 14px; }
+.banner[data-tone="warn"] { background: color-mix(in srgb, var(--warn) 16%, var(--card)); }
+
+.editor {
+  display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px;
+  max-width: 1200px; margin: 0 auto; padding: 24px;
+}
+@media (max-width: 860px) { .editor { grid-template-columns: 1fr; } }
+
+.eyebrow { margin: 0; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+h1 { margin: 4px 0 16px; font-size: 28px; }
+h2 { margin: 0; font-size: 15px; }
+
+textarea {
+  width: 100%; min-height: 52vh; resize: vertical;
+  padding: 20px 22px; border-radius: 16px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
+  font: 18px/1.6 ui-serif, Georgia, serif;
+  outline: none;
+  background-image: linear-gradient(transparent calc(1.6em - 1px), color-mix(in srgb, var(--accent) 10%, transparent) 1px);
+  background-size: 100% 1.6em; background-attachment: local; background-position: 0 20px;
+}
+textarea:focus { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+
+.controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.hint { color: var(--muted); font-size: 13px; }
+kbd { font: 12px ui-monospace, monospace; padding: 1px 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--card); }
+button {
+  border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 15px;
+  background: var(--accent); color: white; cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+
+.queue { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; max-height: calc(52vh + 150px); }
+.queue-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.queue ol { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.queue li { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 5%, transparent); font-size: 14px; }
+.queue li[data-kind="heading"] .text { font-weight: 700; }
+.queue .text { overflow-wrap: anywhere; }
+.pill { flex: none; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); color: var(--muted); }
+li[data-status="writing"] .pill { background: color-mix(in srgb, var(--ghost) 30%, transparent); color: var(--accent); }
+li[data-status="done"] .pill { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+li[data-status="skipped"] .pill, li[data-status="failed"] .pill { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+
+.message { max-width: 620px; margin: 10vh auto; padding: 0 24px; line-height: 1.6; }
+.message h1 { font-size: 34px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+a { color: var(--accent); }
