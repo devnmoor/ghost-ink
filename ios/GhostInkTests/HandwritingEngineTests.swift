@@ -1,3 +1,4 @@
+import CryptoKit
 import XCTest
 @testable import GhostInk
 
@@ -166,9 +167,23 @@ final class StyleAnalyzerTests: XCTestCase {
         XCTAssertEqual(gaps?.word ?? 0, 1.0, accuracy: 0.01)
     }
 
-    func testStyleSealsAndOpens() throws {
+    func testStyleCodecRoundTrips() throws {
         let style = TestStyles.fake(characters: "ab")
-        let sealed = try StyleVault.seal(style)
+        let key = SymmetricKey(size: .bits256)
+        let sealed = try StyleVault.seal(style, using: key)
+        let opened = try StyleVault.open(sealed, using: key)
+        XCTAssertEqual(opened.sampleCount, style.sampleCount)
+        XCTAssertThrowsError(try StyleVault.open(sealed, using: SymmetricKey(size: .bits256)))
+    }
+
+    func testStyleSealsAndOpensWithKeychainKey() throws {
+        let style = TestStyles.fake(characters: "ab")
+        let sealed: Data
+        do {
+            sealed = try StyleVault.seal(style)
+        } catch StyleVault.VaultError.keychain(let status) {
+            throw XCTSkip("The keychain isn't available to this unsigned test host (OSStatus \(status)).")
+        }
         let opened = try StyleVault.open(sealed)
         XCTAssertEqual(opened.sampleCount, style.sampleCount)
     }
